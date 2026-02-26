@@ -1,0 +1,318 @@
+/* ── Page Wrapper ─────────────────────────── */
+.page-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e8eaf6 0%, #f3e5f5 100%);
+  transition: background 0.4s, color 0.4s;
+  font-family: 'Roboto', sans-serif;
+  color: #202124;
+}
+
+.page-wrapper.dark-mode {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #e0e0e0;
+}
+
+/* ── Top Bar ─────────────────────────────── */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 32px;
+  background: #3f51b5;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+
+.dark-mode .topbar {
+  background: #0f3460;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: white;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+}
+
+.topbar-right mat-icon { color: white; }
+.topbar-right mat-slide-toggle { color: white; }
+
+/* ── Hero ────────────────────────────────── */
+.hero {
+  text-align: center;
+  padding: 48px 16px 24px;
+}
+
+.hero-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #3f51b5;
+  margin: 0 0 8px;
+}
+
+.dark-mode .hero-title { color: #7986cb; }
+
+.hero-sub {
+  font-size: 16px;
+  color: #666;
+  margin: 0;
+}
+
+.dark-mode .hero-sub { color: #bbb; }
+
+/* ── Center Wrap ─────────────────────────── */
+.center-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px 48px;
+  gap: 24px;
+}
+
+/* ── Cards ───────────────────────────────── */
+.form-card, .result-card {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(63,81,181,.15) !important;
+}
+
+.dark-mode .form-card,
+.dark-mode .result-card {
+  background: #1e2a45 !important;
+  color: #e0e0e0 !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,.5) !important;
+}
+
+/* Card header text in dark mode */
+.dark-mode mat-card-title {
+  color: #e0e0e0 !important;
+}
+
+.dark-mode mat-card-subtitle {
+  color: #aaa !important;
+}
+
+.header-icon {
+  background: #3f51b5 !important;
+  color: white !important;
+  border-radius: 50%;
+  padding: 8px;
+  font-size: 20px;
+  width: 40px !important;
+  height: 40px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-icon { background: #388e3c !important; }
+
+mat-card-content { padding: 20px !important; }
+
+/* ── Form ─────────────────────────────────── */
+.reg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 500px) {
+  .row-2 { grid-template-columns: 1fr; }
+}
+
+.full { width: 100%; }
+
+/* ── Dark mode form fields ───────────────── */
+.dark-mode mat-form-field .mat-mdc-text-field-wrapper {
+  background: #253555 !important;
+}
+
+.dark-mode mat-label {
+  color: #90caf9 !important;
+}
+
+.dark-mode input.mat-mdc-input-element {
+  color: #e0e0e0 !important;
+}
+
+.dark-mode .mdc-notched-outline__leading,
+.dark-mode .mdc-notched-outline__notch,
+.dark-mode .mdc-notched-outline__trailing {
+  border-color: #4a6fa5 !important;
+}
+
+/* ── Field Sections ──────────────────────── */
+.field-section {
+  margin-bottom: 8px;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #5f6368;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.dark-mode .section-label { color: #90caf9; }
+
+/* ── Radio Buttons ──────────────────────── */
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 4px 0;
+}
+
+.dark-mode .mat-mdc-radio-button .mdc-label {
+  color: #e0e0e0 !important;
+}
+
+.radio-error {
+  color: #d32f2f;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* ── Select dropdown dark mode ───────────── */
+.dark-mode .mat-mdc-select-value {
+  color: #e0e0e0 !important;
+}
+
+.dark-mode .mat-mdc-select-arrow {
+  color: #aaa !important;
+}
+
+/* ── Skill Badge ─────────────────────────── */
+.skill-badge {
+  display: inline-block;
+  background: #3f51b5;
+  color: white;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dark-mode .skill-badge {
+  background: #5c6bc0;
+}
+
+/* ── Slider ─────────────────────────────── */
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.full-slider { width: 100%; }
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #9aa0a6;
+  margin-top: 2px;
+}
+
+.dark-mode .slider-labels { color: #666; }
+
+/* ── Buttons ─────────────────────────────── */
+.btn-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.dark-mode button.mat-mdc-outlined-button {
+  color: #90caf9 !important;
+  border-color: #90caf9 !important;
+}
+
+/* ── Results Grid ────────────────────────── */
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+@media (max-width: 500px) {
+  .result-grid { grid-template-columns: 1fr; }
+}
+
+.full-span { grid-column: 1 / -1; }
+
+.result-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.result-item mat-icon {
+  color: #3f51b5;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.dark-mode .result-item mat-icon { color: #7986cb; }
+
+.result-key {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #888;
+  margin-bottom: 2px;
+}
+
+.dark-mode .result-key { color: #90caf9; }
+
+.result-val {
+  font-size: 15px;
+  font-weight: 500;
+  color: #202124;
+}
+
+.dark-mode .result-val { color: #e0e0e0; }
+
+/* ── Divider dark mode ───────────────────── */
+.dark-mode mat-divider {
+  border-top-color: #2e3f5c !important;
+}
+
+/* ── Footer ─────────────────────────────── */
+.footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 13px;
+  color: #aaa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  border-top: 1px solid rgba(0,0,0,.08);
+}
+
+.dark-mode .footer {
+  border-top-color: rgba(255,255,255,.08);
+  color: #555;
+}

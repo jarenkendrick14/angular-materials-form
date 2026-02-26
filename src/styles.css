@@ -1,0 +1,34 @@
+/* Radio button labels */
+.dark-mode .mdc-form-field {
+  color: #e0e0e0 !important;
+}
+
+.dark-mode .mdc-label {
+  color: #e0e0e0 !important;
+}
+
+/* Radio button circles */
+.dark-mode .mdc-radio__outer-circle {
+  border-color: #90caf9 !important;
+}
+
+.dark-mode .mdc-radio__inner-circle {
+  border-color: #90caf9 !important;
+}
+
+/* Reset button text and border */
+.dark-mode .mat-mdc-outlined-button {
+  color: #90caf9 !important;
+  border-color: #90caf9 !important;
+}
+
+/* Register button */
+.dark-mode .mat-mdc-raised-button.mat-primary {
+  background-color: #3f51b5 !important;
+  color: white !important;
+}
+
+/* Slider track */
+.dark-mode .mdc-slider__track--inactive {
+  background-color: #4a6fa5 !important;
+}

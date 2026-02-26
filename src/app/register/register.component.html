@@ -1,0 +1,229 @@
+<div [class.dark-mode]="darkMode" class="page-wrapper">
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="topbar-brand">
+      <mat-icon>hub</mat-icon>
+      <span>AngularMat</span>
+    </div>
+    <div class="topbar-right">
+      <mat-icon>{{ darkMode ? 'dark_mode' : 'light_mode' }}</mat-icon>
+      <mat-slide-toggle [(ngModel)]="darkMode" [ngModelOptions]="{standalone: true}" color="accent">
+        Dark Mode
+      </mat-slide-toggle>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1 class="hero-title">Create Your Account</h1>
+    <p class="hero-sub">Join our community — takes less than a minute.</p>
+  </div>
+
+  <!-- Form Card -->
+  <div class="center-wrap">
+    <mat-card class="form-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="header-icon">person_add</mat-icon>
+        <mat-card-title>Registration Form</mat-card-title>
+        <mat-card-subtitle>All fields marked * are required</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-divider></mat-divider>
+
+      <mat-card-content>
+        <form [formGroup]="formData" (ngSubmit)="onFormSubmit(formData.value)" class="reg-form">
+
+          <!-- Name row -->
+          <div class="row-2">
+            <mat-form-field appearance="outline" class="full">
+              <mat-label>First Name *</mat-label>
+              <input matInput formControlName="firstName" placeholder="Juan" />
+              @if (formData.controls['firstName'].invalid && formData.controls['firstName'].touched) {
+                <mat-error>First name is required.</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full">
+              <mat-label>Last Name *</mat-label>
+              <input matInput formControlName="lastName" placeholder="Dela Cruz" />
+              @if (formData.controls['lastName'].invalid && formData.controls['lastName'].touched) {
+                <mat-error>Last name is required.</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          <!-- Email -->
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Email Address *</mat-label>
+            <input matInput type="email" formControlName="userName" placeholder="juan@email.com" />
+            @if (formData.controls['userName'].invalid && formData.controls['userName'].touched) {
+              <mat-error>Must be a valid email address.</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Password -->
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Password *</mat-label>
+            <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" />
+            <button mat-icon-button matSuffix type="button" (click)="hidePassword=!hidePassword"
+                    [matTooltip]="hidePassword ? 'Show password' : 'Hide password'">
+              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-hint>Alphanumeric only, starts with a letter, min 8 chars</mat-hint>
+            @if (formData.controls['password'].invalid && formData.controls['password'].touched) {
+              <mat-error>{{ getPasswordError() }}</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- Gender -->
+          <div class="field-section">
+            <label class="section-label">Gender *</label>
+            <mat-radio-group formControlName="gender" class="radio-row" color="primary">
+              <mat-radio-button value="Male">Male</mat-radio-button>
+              <mat-radio-button value="Female">Female</mat-radio-button>
+              <mat-radio-button value="Other">Other</mat-radio-button>
+            </mat-radio-group>
+            @if (formData.controls['gender'].invalid && formData.controls['gender'].touched) {
+              <div class="radio-error">Please select a gender.</div>
+            }
+          </div>
+
+          <!-- Birthdate & Course row -->
+          <div class="row-2">
+            <mat-form-field appearance="outline" class="full">
+              <mat-label>Date of Birth *</mat-label>
+              <input matInput [matDatepicker]="picker" formControlName="birthDate" placeholder="MM/DD/YYYY" />
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+              <mat-hint>Must be born in 2006 or earlier</mat-hint>
+              @if (formData.controls['birthDate'].invalid && formData.controls['birthDate'].touched) {
+                <mat-error>{{ getBirthDateError() }}</mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full">
+              <mat-label>Course / Program</mat-label>
+              <mat-select formControlName="course">
+                <mat-option value="">-- None --</mat-option>
+                <mat-option value="BSIT">BS Information Technology</mat-option>
+                <mat-option value="BSCS">BS Computer Science</mat-option>
+                <mat-option value="BSIS">BS Information Systems</mat-option>
+                <mat-option value="BSECE">BS Electronics Engineering</mat-option>
+                <mat-option value="Other">Other</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <!-- Address -->
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Address</mat-label>
+            <input matInput formControlName="address" placeholder="Street, City, Province" />
+          </mat-form-field>
+
+          <!-- Skill Slider -->
+          <div class="field-section">
+            <div class="slider-header">
+              <label class="section-label">Angular Skill Level</label>
+              <span class="skill-badge">{{ formData.value.angularSkillLevel }} — {{ getSkillLabel() }}</span>
+            </div>
+            <mat-slider min="1" max="10" step="1" class="full-slider" color="primary">
+              <input matSliderThumb formControlName="angularSkillLevel" />
+            </mat-slider>
+            <div class="slider-labels">
+              <span>1 Beginner</span><span>5 Intermediate</span><span>10 Expert</span>
+            </div>
+          </div>
+
+          <mat-divider style="margin: 8px 0 20px"></mat-divider>
+
+          <!-- Buttons -->
+          <div class="btn-row">
+            <button mat-stroked-button type="button" (click)="resetForm()" matTooltip="Clear all fields">
+              <mat-icon>refresh</mat-icon> Reset
+            </button>
+            <button mat-raised-button color="primary" type="submit" matTooltip="Submit your registration">
+              <mat-icon>how_to_reg</mat-icon> Register
+            </button>
+          </div>
+
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Results Card -->
+    @if (submitted) {
+      <mat-card class="result-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar class="header-icon success-icon">verified</mat-icon>
+          <mat-card-title>Registration Successful!</mat-card-title>
+          <mat-card-subtitle>Here's a summary of your details</mat-card-subtitle>
+        </mat-card-header>
+        <mat-divider></mat-divider>
+        <mat-card-content>
+          <div class="result-grid">
+            <div class="result-item">
+              <mat-icon>person</mat-icon>
+              <div>
+                <div class="result-key">Full Name</div>
+                <div class="result-val">{{ firstName }} {{ lastName }}</div>
+              </div>
+            </div>
+            <div class="result-item">
+              <mat-icon>email</mat-icon>
+              <div>
+                <div class="result-key">Email</div>
+                <div class="result-val">{{ email }}</div>
+              </div>
+            </div>
+            <div class="result-item">
+              <mat-icon>wc</mat-icon>
+              <div>
+                <div class="result-key">Gender</div>
+                <div class="result-val">{{ gender }}</div>
+              </div>
+            </div>
+            <div class="result-item">
+              <mat-icon>cake</mat-icon>
+              <div>
+                <div class="result-key">Date of Birth</div>
+                <div class="result-val">{{ birthDateDisplay }}</div>
+              </div>
+            </div>
+            <div class="result-item">
+              <mat-icon>school</mat-icon>
+              <div>
+                <div class="result-key">Course</div>
+                <div class="result-val">{{ course }}</div>
+              </div>
+            </div>
+            <div class="result-item">
+              <mat-icon>location_on</mat-icon>
+              <div>
+                <div class="result-key">Address</div>
+                <div class="result-val">{{ address }}</div>
+              </div>
+            </div>
+            <div class="result-item full-span">
+              <mat-icon>code</mat-icon>
+              <div>
+                <div class="result-key">Angular Skill Level</div>
+                <span class="skill-badge">{{ angularSkillLevel }} / 10 — {{ skillLabels[angularSkillLevel] }}</span>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-stroked-button color="primary" (click)="resetForm()">
+            <mat-icon>add_circle_outline</mat-icon> Register Another
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    }
+
+  </div>
+
+  <footer class="footer">
+    <mat-icon>hub</mat-icon> AngularMat Registration &nbsp;·&nbsp; Finals Lab Activity 5
+  </footer>
+</div>
